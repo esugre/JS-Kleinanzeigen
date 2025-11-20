@@ -9,7 +9,7 @@ def get_db_connection():
         host="localhost",
         # Note: insert your own database user and password here or read it from an environment variable
         user="hello_javascript",
-        password="javascript_pw",
+        password="bananenboot",
         database="bfw_kleinanzeigen"
     )
 
@@ -22,7 +22,12 @@ def index():
 
 @app.route('/search')
 def search():
-    search_term = '%' + request.args.get('search_term') + '%'
+    search_term = ''
+
+    if request.args.get('search_term') != None:
+        search_term = request.args.get('search_term')
+    search_term = '%' + search_term + '%'
+
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
     cursor.execute("SELECT * FROM  anzeige WHERE UPPER(titel) LIKE UPPER(%s) OR UPPER(beschreibung) LIKE UPPER(%s)", (search_term, search_term))

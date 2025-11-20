@@ -1,10 +1,12 @@
-import { search } from "./js-modules/search.js";
+import { search } from "./modules/search.js";
 
 function main() {
     // TODO
     // Hier müssen die Event Listener hinzugefügt werden,
     // so dass die Funktion "search" aufgerufen wird, wenn
     // man auf den Suchen-Button klickt
+    const button = document.getElementById('searchButton');
+    button.addEventListener('click', search);
     
 }
 
