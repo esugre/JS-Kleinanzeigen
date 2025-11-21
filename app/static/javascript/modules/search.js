@@ -6,7 +6,8 @@ async function search() {
     // TODO
     // 1. Es soll der aktuelle Suchbegriff aus dem Suchfeld ausgelesen werden.
     const suchbegriff = document.getElementById('search').value;
-
+    
+    if (suchbegriff) {
     // 2. Es sollen von der API passende Kleinanzeigen zu diesem Begriff geladen werden.
     let url = `/search?search_term=${suchbegriff}`;
     const response = await fetch(url);
@@ -17,11 +18,16 @@ async function search() {
     //    der ID 'anzeigenListe' eingehängt werden.
 
     const anzeigenliste = document.getElementById('anzeigenListe');
+    anzeigenliste.replaceChildren();
 
     for (let i = 0; i < data.length; i++) {
         const appendblock = createCardElement(data[i]);
         anzeigenliste.appendChild(appendblock);
     }
+} else {
+    const anzeigenliste = document.getElementById('anzeigenListe');
+    anzeigenliste.replaceChildren();
+}
 }
 
 export { search };
